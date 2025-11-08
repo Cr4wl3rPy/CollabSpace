@@ -1,43 +1,36 @@
-import { useState } from "react";
-import Input from "../components/Input.jsx";
-import Button from "../components/Button.jsx";
+export default function Login() {
+  function handleSubmit(e) {
+  e.preventDefault();
 
-export default function Login({ onJoin }) {
-  const [user, setUser] = useState("");
-  const [room, setRoom] = useState("");
+  const user = e.currentTarget.user.value.trim();
+  const room = e.currentTarget.room.value.trim();
 
-  const submit = (e) => {
-    e.preventDefault();
-    onJoin?.({ user, room });
-  };
+  if (!user || !room) {
+    alert("Por favor, ingresa tu nombre y un ID de sala antes de continuar.");
+    return;
+  }
+
+  window.location.href = `/room?user=${encodeURIComponent(user)}&room=${encodeURIComponent(room)}`;
+}
+
 
   return (
-    <div className="center-screen">
+    <div className="center-page">
       <div className="card">
-        <h1 className="brand">Collab<b>Space</b></h1>
+        <h1>Collab<span className="accent">Space</span></h1>
         <p className="sub">Colabora en tiempo real con tu equipo</p>
 
-        <form className="form" onSubmit={submit}>
-          <Input
-            label="Nombre de usuario"
-            placeholder="Ingresa tu nombre"
-            value={user}
-            onChange={(e) => setUser(e.target.value)}
-            autoFocus
-          />
-          <Input
-            label="ID de sala (opcional)"
-            placeholder="Sala-1, Proyecto, etc."
-            value={room}
-            onChange={(e) => setRoom(e.target.value)}
-          />
-          <Button type="submit">Entrar a la sala</Button>
+        <form onSubmit={handleSubmit}>
+          <label className="label" htmlFor="user">Nombre de usuario</label>
+          <input id="user" name="user" className="input" placeholder="Ingresa tu nombre" />
+
+          <label className="label" htmlFor="room">ID de sala</label>
+          <input id="room" name="room" className="input" placeholder="Sala-1, Proyecto, etc." />
+
+          <button className="btn" type="submit">Entrar a la sala</button>
         </form>
 
-        <a className="link" href="#" onClick={(e)=>e.preventDefault()}>
-          ¿Olvidaste tu contraseña?
-        </a>
-
+        <a className="small-link" href="#">¿Olvidaste tu contraseña?</a>
         <div className="footer">© 2025 CollabSpace • UI/UX Persona 4</div>
       </div>
     </div>
