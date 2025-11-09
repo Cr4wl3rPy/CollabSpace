@@ -1,16 +1,23 @@
-export default function TopBar({ user = "angel", room = "2910", onChangeRoom }) {
+export default function TopBar({ user, room, onExit }) {
   return (
-    <header className="topbar">
+    <div className="topbar">
       <div className="brand">
         <span className="brand-dot" />
-        CollabSpace
+        Collab<span className="accent">Space</span>
       </div>
 
       <div className="chips">
-        <span className="chip">👤 {user}</span>
-        <span className="chip">🏷️ Sala: <strong style={{ color: "#dfe7ff" }}>{room}</strong></span>
-        <button className="cta" onClick={onChangeRoom}>Entrar a otra sala</button>
+        <span className="chip">🧑‍💻 {user || "anon"}</span>
+        <span className="chip">🏷️ Sala: {room || "-"}</span>
+        <button
+          className="cta"
+          onClick={onExit}
+          aria-label="Salir de la sala"
+          title="Salir de la sala"
+        >
+          Salir de la sala
+        </button>
       </div>
-    </header>
+    </div>
   );
 }
