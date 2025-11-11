@@ -14,38 +14,59 @@ export default function Login() {
     window.location.href = url;
   }
 
+  const canSubmit = name.trim() && room.trim();
+
   return (
     <div className="center-page">
       <div className="card">
-        <h1>
+        <h1 id="loginTitle">
           Collab<span className="accent">Space</span>
         </h1>
         <p className="sub">Colabora en tiempo real con tu equipo</p>
 
-        <form onSubmit={goToRoom}>
-          <label className="label">Nombre de usuario</label>
+        <form onSubmit={goToRoom} aria-labelledby="loginTitle">
+          <label className="label" htmlFor="username">Nombre de usuario</label>
           <input
+            id="username"
+            name="username"
             className="input"
             placeholder="Ingresa tu nombre"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            required
+            autoFocus
+            autoComplete="username"
           />
 
-          <label className="label">ID de sala</label>
+          <label className="label" htmlFor="room">ID de sala</label>
           <input
+            id="room"
+            name="room"
             className="input"
             placeholder="Sala-1, Proyecto, etc."
             value={room}
             onChange={(e) => setRoom(e.target.value)}
+            required
+            autoComplete="one-time-code"
           />
 
-          <button className="btn" type="submit">Entrar a la sala</button>
+          <button
+            className="btn"
+            type="submit"
+            disabled={!canSubmit}
+            aria-disabled={!canSubmit}
+          >
+            Entrar a la sala
+          </button>
         </form>
 
         <a
           className="small-link"
           href="#"
-          onClick={(ev) => { ev.preventDefault(); alert("Demo: recuperación de contraseña (no implementado)"); }}
+          onClick={(ev) => {
+            ev.preventDefault();
+            alert("Demo: recuperación de contraseña (no implementado)");
+          }}
         >
           ¿Olvidaste tu contraseña?
         </a>

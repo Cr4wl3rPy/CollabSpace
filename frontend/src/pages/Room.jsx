@@ -1,30 +1,51 @@
 import TopBar from "../components/TopBar.jsx";
+import Whiteboard from "../components/Whiteboard.jsx";
 import ChatBox from "../components/ChatBox.jsx";
+import UserList from "../components/UserList.jsx";
+
+function getParams() {
+  const q = new URLSearchParams(window.location.search);
+  return {
+    user: q.get("user") || "",
+    room: q.get("room") || ""
+  };
+}
 
 export default function Room() {
-  const params = new URLSearchParams(window.location.search);
-  const user = params.get("user") || "";
-  const room = params.get("room") || "";
+  const { user, room } = getParams();
+
+  // Si falta user o room, vuelve al login
+  if (!user || !room) {
+    window.location.href = "/";
+    return null;
+  }
 
   function handleExit() {
     window.location.href = "/";
   }
 
   return (
-    <div>
+    <>
       <TopBar user={user} room={room} onExit={handleExit} />
 
-      <div className="room-grid">
-        <div className="panel">Whiteboard Placeholder</div>
+      <main className="room-grid">
+        <section className="panel" aria-label="Pizarra colaborativa">
+          <Whiteboard />
+        </section>
 
-        <div className="stack">
-          {/* AQUÍ va el chat funcional */}
-          <ChatBox user={user} room={room} />
-          <div className="panel">UserList Placeholder</div>
+        <div className="stack" aria-label="Panel lateral">
+          <section className="panel" aria-label="Chat">
+            <ChatBox user={user} room={room} />
+          </section>
+          <section className="panel" aria-label="Usuarios en la sala">
+            <UserList room={room} />
+          </section>
         </div>
-      </div>
+      </main>
 
-      <div className="footer">© 2025 CollabSpace • UI/UX Persona 4</div>
-    </div>
+      <footer className="footer">
+        © 2025 CollabSpace • UI/UX Persona 4
+      </footer>
+    </>
   );
 }
